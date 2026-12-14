@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 Eric Brown */
 /*
  *                This source code is part of
  *
