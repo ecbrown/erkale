@@ -2,8 +2,10 @@
 # PUBLIC so their include directories and link requirements propagate
 # transitively to every executable and sublibrary that links liberkale.
 
+find_package(Threads REQUIRED)
+
 add_library(liberkale
-  aim_wfx.cpp
+  aim_wfx.cpp aim_h5.cpp
   basis.cpp basislibrary.cpp
   stringutil.cpp mathf.cpp integrals.cpp eri_digest.cpp eritable.cpp
   eriscreen.cpp timer.cpp linalg.cpp solidharmonics.cpp
@@ -33,7 +35,7 @@ target_include_directories(liberkale PUBLIC
   $<INSTALL_INTERFACE:include/erkale>)
 target_link_libraries(liberkale PUBLIC
   erkale_arma GSL::gsl Libxc::xc cint erkale_hdf5
-  wignernj::wignernj nlohmann_json::nlohmann_json)
+  wignernj::wignernj nlohmann_json::nlohmann_json Threads::Threads)
 
 # Generated exchange-correlation kernels (libxckernel), vendored in
 # xckernel/ with the script that regenerates them. Orders 0-2 (energy,

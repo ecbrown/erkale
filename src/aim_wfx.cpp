@@ -14,6 +14,7 @@
  */
 
 #include "aim_wfx.h"
+#include "aim_h5.h"
 
 #include "checkpoint.h"
 #include "elements.h"
@@ -789,6 +790,7 @@ void maybe_export_aim_from_env(const std::string & chk_path, const Settings & se
     const std::string stem = derive_export_stem(chk_path);
     const AimWfxData data = build_aim_wfx_data_from_checkpoint(chk_path, &settings, stem);
     write_aim_wfx((dir / (stem + ".wfx")).string(), data);
+    write_aim_h5((dir / (stem + ".aim.h5")).string(), data);
   } catch (const std::exception & exc) {
     std::fprintf(stderr, "ERKALE_AIM_EXPORT_DIR warning: %s\n", exc.what());
   }

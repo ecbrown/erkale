@@ -14,6 +14,7 @@
  */
 
 #include "aim_wfx.h"
+#include "aim_h5.h"
 
 #include <cstdio>
 #include <iostream>
@@ -21,7 +22,7 @@
 #include <string>
 
 static void print_usage(const char * prog) {
-  std::printf("Usage: %s <checkpoint.chk> --wfx <out.wfx> [--title <title>]\n", prog);
+  std::printf("Usage: %s <checkpoint.chk> [--wfx <out.wfx>] [--h5 <out.aim.h5>] [--title <title>]\n", prog);
 }
 
 int main(int argc, char ** argv) {
@@ -35,6 +36,7 @@ int main(int argc, char ** argv) {
 
     std::string chk_path;
     std::string wfx_path;
+    std::string h5_path;
     std::string title;
 
     for (int i = 1; i < argc; ++i) {
@@ -44,6 +46,8 @@ int main(int argc, char ** argv) {
         return 0;
       } else if (arg == "--wfx" && i + 1 < argc) {
         wfx_path = argv[++i];
+      } else if (arg == "--h5" && i + 1 < argc) {
+        h5_path = argv[++i];
       } else if (arg == "--title" && i + 1 < argc) {
         title = argv[++i];
       } else if (arg[0] == '-') {
@@ -55,12 +59,17 @@ int main(int argc, char ** argv) {
       }
     }
 
-    if (chk_path.empty() || wfx_path.empty()) {
+    if (chk_path.empty() || (wfx_path.empty() && h5_path.empty())) {
       print_usage(argv[0]);
       return 1;
     }
 
-    erkale_aim::export_checkpoint_to_wfx(chk_path, wfx_path, nullptr, title);
+    const erkale_aim::AimWfxData data =
+        erkale_aim::build_aim_wfx_data_from_checkpoint(chk_path, nullptr, title);
+    if (!wfx_path.empty())
+      erkale_aim::write_aim_wfx(wfx_path, data);
+    if (!h5_path.empty())
+      erkale_aim::write_aim_h5(h5_path, data);
     return 0;
 #ifdef CATCH_EXCEPTIONS
   } catch (const std::exception & e) {

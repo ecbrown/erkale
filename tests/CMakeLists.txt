@@ -119,6 +119,11 @@ add_test(build_aim_wfx_test "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --tar
 add_test(NAME aim_wfx_test COMMAND aim_wfx_test)
 set_property(TEST aim_wfx_test APPEND PROPERTY DEPENDS build_aim_wfx_test)
 
+# Canonical 14-group AIM HDF5 (libver V110) unit test
+add_test(build_aim_h5_test "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --target aim_h5_test)
+add_test(NAME aim_h5_test COMMAND aim_h5_test)
+set_property(TEST aim_h5_test APPEND PROPERTY DEPENDS build_aim_h5_test)
+
 # Analytic SCF forces against finite differences of the total energy
 add_test(build_forcetest "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --target forcetest)
 add_test(NAME forcetest COMMAND forcetest)
