@@ -114,6 +114,11 @@ endfunction()
 add_test(build_basictests  "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --target basictests)
 add_test(NAME basictests COMMAND basictests)
 
+# AIM-WFX-3.0 exporter unit test
+add_test(build_aim_wfx_test "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --target aim_wfx_test)
+add_test(NAME aim_wfx_test COMMAND aim_wfx_test)
+set_property(TEST aim_wfx_test APPEND PROPERTY DEPENDS build_aim_wfx_test)
+
 # Analytic SCF forces against finite differences of the total energy
 add_test(build_forcetest "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --target forcetest)
 add_test(NAME forcetest COMMAND forcetest)

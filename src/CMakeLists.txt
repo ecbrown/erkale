@@ -3,6 +3,7 @@
 # transitively to every executable and sublibrary that links liberkale.
 
 add_library(liberkale
+  aim_wfx.cpp
   basis.cpp basislibrary.cpp
   stringutil.cpp mathf.cpp integrals.cpp eri_digest.cpp eritable.cpp
   eriscreen.cpp timer.cpp linalg.cpp solidharmonics.cpp
@@ -104,9 +105,13 @@ add_executable(erkale_pop population.cpp)
 set_target_properties(erkale_pop PROPERTIES OUTPUT_NAME "erkale_pop${SUFFIX}")
 target_link_libraries(erkale_pop liberkale)
 
+add_executable(erkale_aim erkale_aim.cpp)
+set_target_properties(erkale_aim PROPERTIES OUTPUT_NAME "erkale_aim${SUFFIX}")
+target_link_libraries(erkale_aim liberkale)
+
 # --- Install ---
 install(TARGETS liberkale DESTINATION lib${LIB_SUFFIX})
-install(TARGETS erkale erkale_cube erkale_geom erkale_genlinconf erkale_loc erkale_pop
+install(TARGETS erkale erkale_aim erkale_cube erkale_geom erkale_genlinconf erkale_loc erkale_pop
         DESTINATION bin)
 file(GLOB headers "${CMAKE_CURRENT_SOURCE_DIR}/*.h")
 install(FILES ${headers} DESTINATION include/erkale)

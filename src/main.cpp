@@ -16,6 +16,7 @@
 
 #include "basislibrary.h"
 #include "basis.h"
+#include "aim_wfx.h"
 #include "checkpoint.h"
 #include "dftfuncs.h"
 #include "elements.h"
@@ -140,6 +141,9 @@ int main_guarded(int argc, char **argv) {
 
   // Do the calculation
   calculate(basis);
+
+  // Silent AIM export hook when ERKALE_AIM_EXPORT_DIR is set
+  erkale_aim::maybe_export_aim_from_env(settings.get_string("SaveChk"), settings);
 
   if(settings.get_bool("Verbose")) {
     printf("\nRunning program took %s.\n",t.elapsed().c_str());

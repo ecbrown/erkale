@@ -1,3 +1,7 @@
 # Editor backup / autosave artifacts
 *~
 \#*\#
+
+# Out-of-source build directories
+build/
+build_*/
