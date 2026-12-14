@@ -14,10 +14,13 @@
  */
 
 #include "../aim_direct.h"
+#include "../settings.h"
 
 #include <cstdio>
 #include <stdexcept>
 #include <string>
+
+Settings settings;
 
 int main() {
   const bool avail = erkale_aim::aim_direct_available();

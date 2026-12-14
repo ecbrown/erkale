@@ -16,6 +16,9 @@
 #include "aim_wfx.h"
 #include "aim_h5.h"
 #include "aim_direct.h"
+#include "settings.h"
+
+Settings settings;
 
 #include <cstdio>
 #include <iostream>

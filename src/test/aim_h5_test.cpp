@@ -19,6 +19,8 @@
 #include "../checkpoint.h"
 #include "../settings.h"
 
+Settings settings;
+
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>

@@ -19,6 +19,8 @@
 #include "../mathf.h"
 #include "../settings.h"
 
+Settings settings;
+
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
