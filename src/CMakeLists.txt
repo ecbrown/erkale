@@ -5,7 +5,7 @@
 find_package(Threads REQUIRED)
 
 add_library(liberkale
-  aim_wfx.cpp aim_h5.cpp
+  aim_wfx.cpp aim_h5.cpp aim_direct.cpp
   basis.cpp basislibrary.cpp
   stringutil.cpp mathf.cpp integrals.cpp eri_digest.cpp eritable.cpp
   eriscreen.cpp timer.cpp linalg.cpp solidharmonics.cpp
@@ -52,6 +52,27 @@ target_link_libraries(liberkale PUBLIC xckernel)
 # which is invoked with the same OpenMP flags).
 if(OpenMP_CXX_FOUND)
   target_link_libraries(liberkale PUBLIC OpenMP::OpenMP_CXX)
+endif()
+
+if(AIM_DIRECT)
+  add_library(erkale_libaim STATIC aim/aim.c)
+  set_target_properties(erkale_libaim PROPERTIES
+    C_STANDARD 17
+    C_STANDARD_REQUIRED ON
+    C_EXTENSIONS OFF)
+  if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(erkale_libaim PRIVATE -ffp-contract=off)
+  endif()
+  target_compile_definitions(erkale_libaim PRIVATE
+    AIM_HAVE_HDF5=1
+    AIM_HAVE_SYSTEM_BLAS_LAPACK=1)
+  target_link_libraries(erkale_libaim PUBLIC
+    erkale_hdf5 LAPACK::LAPACK BLAS::BLAS Threads::Threads m ${CMAKE_DL_LIBS})
+  if(USE_OPENMP AND OpenMP_C_FOUND)
+    target_link_libraries(erkale_libaim PUBLIC OpenMP::OpenMP_C)
+  endif()
+  target_compile_definitions(liberkale PUBLIC AIM_DIRECT_ENABLED=1)
+  target_link_libraries(liberkale PUBLIC erkale_libaim)
 endif()
 
 # System-wide default basis-set repository, if one was configured.

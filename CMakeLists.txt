@@ -40,6 +40,9 @@ endif()
 # Build the OpenMP-parallel version (executables get an _omp suffix)?
 option(USE_OPENMP "Compile the OpenMP-parallel version?" ON)
 
+# Optional direct libaim 0.0.1 C17 bridge (OFF by default)
+option(AIM_DIRECT "Enable optional direct libaim 0.0.1 C17 bridge" OFF)
+
 # 64-bit (ILP64) BLAS/LAPACK integers. AUTO prefers a 64-bit interface
 # when one is installed and falls back to 32-bit (LP64); ON/OFF force it.
 # Sets Armadillo's ARMA_BLAS_LONG_LONG when 64-bit.

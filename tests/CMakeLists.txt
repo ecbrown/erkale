@@ -124,6 +124,11 @@ add_test(build_aim_h5_test "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --targ
 add_test(NAME aim_h5_test COMMAND aim_h5_test)
 set_property(TEST aim_h5_test APPEND PROPERTY DEPENDS build_aim_h5_test)
 
+# Optional AIM_DIRECT bridge test (OFF by default)
+add_test(build_aim_direct_test "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --target aim_direct_test)
+add_test(NAME aim_direct_test COMMAND aim_direct_test)
+set_property(TEST aim_direct_test APPEND PROPERTY DEPENDS build_aim_direct_test)
+
 # Analytic SCF forces against finite differences of the total energy
 add_test(build_forcetest "${CMAKE_COMMAND}" --build ${CMAKE_BINARY_DIR} --target forcetest)
 add_test(NAME forcetest COMMAND forcetest)
